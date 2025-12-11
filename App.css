@@ -1,0 +1,3296 @@
+:root {
+  /* Force dark mode - override any browser/system preferences */
+  color-scheme: dark !important;
+  
+  /* Existing properties with forced dark values */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Force dark colors regardless of system preference */
+  color: rgba(255, 255, 255, 0.87) !important;
+  background-color: #242424 !important;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Override any light mode preferences */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: rgba(255, 255, 255, 0.87) !important;
+    background-color: #242424 !important;
+  }
+  
+  body {
+    background-color: #242424 !important;
+    color: rgba(255, 255, 255, 0.87) !important;
+  }
+  
+  button {
+    background-color: #1a1a1a !important;
+    color: inherit !important;
+  }
+}
+
+/* Ensure body always uses dark mode */
+body {
+  background-color: #242424 !important;
+  color: rgba(255, 255, 255, 0.87) !important;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3em;
+  line-height: 1.1;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1); /* or use any subtle color */
+  display: inline-block; /* important to keep underline width just around text */
+  padding-bottom: 0.25em;
+}
+
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+.container {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sensitivity-container {
+  margin-bottom: 20px;
+}
+
+.slider-container {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: left;
+  text-align: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.slider-container label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-box {
+  width: 50px;
+  padding: 5px;
+  text-align: center;
+}
+
+/* Glass effect for plot container */
+.plot-container {
+  width: 50vw;
+  min-height: 400px;
+  min-width: 20vw;
+  max-width: 50vw;
+  align-self: center;
+  height: 500px;
+  margin: 20px auto;
+  padding: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: stretch;
+  align-items: stretch;
+  background-color: transparent;
+}
+
+.impulsive-3d-plot-container {
+  width: 100%;
+  min-height: 200px;
+  min-width: 10vw;
+  max-width: 50vw;
+  align-self: center;
+  height: 400px;
+  margin: 20px auto;
+  padding: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: stretch;
+  align-items: stretch;
+  background-color: transparent;
+}
+
+/* Mobile override */
+@media (max-width: 768px) {
+  .plot-container {
+    min-width: 85vw;
+  }
+}
+
+.plot-container > .js-plotly-plot {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.plot-container .main-svg {
+  width: 100% !important;
+  height: 100% !important;
+  preserveAspectRatio: none;
+}
+
+
+
+/* Glass effect for Plotly-generated elements */
+.js-plotly-plot .plotly {
+  align-self: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  overflow: hidden;
+}
+
+/* Make the modebar (Plotly toolbar) more subtle and consistent with the glass theme */
+.js-plotly-plot .modebar {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.js-plotly-plot .modebar:hover {
+  opacity: 1;
+}
+
+.js-plotly-plot .modebar-btn path {
+  fill: rgba(255, 255, 255, 0.8);
+}
+
+/* Make plot container more interactive */
+.plot-container:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Instructions formatting */
+.instructions {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: rgba(30, 30, 30, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 70vw;
+}
+
+/* Fix bullet alignment */
+.instructions ul {
+  padding-left: 0;
+  list-style-position: inside;
+  margin: 0;
+}
+
+.instructions li {
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.instructions li::before {
+  display: inline-block;
+  width: 1em;
+  margin-right: 0.5em;
+}
+
+/* Custom slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 8px;
+  background: linear-gradient(90deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border: 2px solid #C850C0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #f0f0f0;
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border: 2px solid #C850C0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  background: #f0f0f0;
+  transform: scale(1.1);
+}
+
+/* Number input styling */
+input[type="number"] {
+  width: 60px;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #C850C0;
+  background-color: rgba(30, 30, 30, 0.8);
+  color: inherit;
+  text-align: center;
+}
+
+/* Make it responsive */
+@media (max-width: 768px) {
+  .slider-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .container {
+    width: 95%;
+  }
+}
+
+.gradient-text {
+  display: inline-block;        /* isolate */
+  position: relative;           /* enable z-index */
+  z-index: 1;                   /* above any decorative ::before */
+  background: linear-gradient(90deg, #4d6afb 0%, #fb64f1 50%, #FFCC70 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-weight: bold;
+  padding: 0 5px;
+  isolation: isolate;           /* new stacking context */
+  pointer-events: auto;         /* keep tooltips/hover working on the text */
+}
+
+.blue-component{
+  background: linear-gradient(90deg, #4d6afb 0%, #00f7ff 50%, #6d34ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.red-component{
+  background: linear-gradient(90deg, #fb4d4d 0%, #ff4000 50%, #eb0000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.greenblue-component{
+  background: linear-gradient(90deg, #00ff26 0%, #00f7ff 50%, #00ff26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.greenred-component{
+  background: linear-gradient(90deg, #00ff26 0%, #ff0000 50%, #00ff26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.purplered-component{
+  background: linear-gradient(90deg, #ff00d4 0%, #ff0000 50%, #ff00d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.purpleblue-component{
+  background: linear-gradient(90deg, #ff00d4 0%, #00f7ff 50%, #ff00d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+
+.svg-tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #C850C0;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+
+/* Optional: add animation to make it more dynamic */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Apply animation on hover */
+.gradient-text:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.blue-component:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+.red-component:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+.greenred-component:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+.greenblue-component:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.purplered-component:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+.purpleblue-component:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+/* New styles for threshold slider */
+.threshold-row {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.threshold-container,
+.impulsive-q-slider-container,
+.impulsive-k-slider-container {
+  width: 100%;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.threshold-slider-wrapper, 
+.impulsive-q-slider-wrapper,
+.impulsive-k-slider-wrapper  {
+  align-self: center;
+  width: 100%;
+  padding-right: 2%;
+  display: block;
+}
+
+.threshold-slider-wrapper input[type="range"],
+.impulsive-q-slider-wrapper input[type="range"],
+.impulsive-k-slider-wrapper input[type="range"] {
+  width: 100%;
+}
+
+.threshold-label-container,
+.impulsive-q-label-container,
+.impulsive-k-label-container {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+
+.threshold-label {
+  width: 100%;
+}
+
+.full-width {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.js-plotly-plot .modebar {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.js-plotly-plot .modebar:hover {
+  opacity: 1;
+}
+
+.js-plotly-plot .modebar-btn path {
+  fill: rgba(255, 255, 255, 0.8);
+}
+
+/* Styling for threshold slider to make it stand out */
+.threshold-row input[type="range"] {
+  background: linear-gradient(90deg, #ffcc00 0%, #ff6600 50%, #ffcc00 100%);
+}
+
+.impulsive-k-slider-wrapper input[type="range"] {
+  background: linear-gradient(90deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+}
+
+
+.threshold-row input[type="number"] {
+  border-color: #ffcc00;
+}
+
+.threshold-row input[type="range"]::-webkit-slider-thumb {
+  border-color: #ffcc00;
+}
+
+.threshold-row input[type="range"]::-moz-range-thumb {
+  border-color: #ffcc00;
+}
+
+
+.slider-wrapper {
+  flex-grow: 1;
+  min-width: 150px;
+  padding: 0 5px;
+}
+
+.gold {
+  background: linear-gradient(45deg, #ffd700, #ffcc00);
+}
+
+/* Add this to the CSS section */
+/* Toggle Switch */
+.toggle-container {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  min-width: 60px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background: linear-gradient(90deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(26px);
+}
+
+/* Animation for the toggle - simulates a swipe */
+@keyframes toggle-swipe {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(26px); }
+}
+
+input:checked + .toggle-slider:before {
+  animation: toggle-swipe 0.5s;
+}
+
+
+.probability-bar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.bar-fill {
+  display: flex;
+  height: 30px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.bar-section {
+  height: 100%;
+  font-size: 0; /* hide text inside */
+}
+
+.bar-section.correct {
+  background: linear-gradient(90deg,rgb(0, 255, 106) 0%,  rgb(0, 216, 90) 20%,  rgb(0, 161, 67) 50%,  rgb(0, 216, 90) 80%, rgb(0, 255, 106) 100%);
+  background-size: 200% auto;
+  animation: gradient-shift-correct 5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation-delay: 2.4s;
+}
+
+.bar-section.erasure {
+  background: linear-gradient(90deg, #ffc800 0%, #ffd727 25%, #ac8e14 75%,  #ffc800 100%);
+  background-size: 200% auto;
+  animation: gradient-shift-erasure 5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation-delay: 4s;
+}
+
+.bar-section.error {
+  background: linear-gradient(90deg, #ff0000 0%, #af1200 25%,  #b61908 75%, #ff0000 100%);
+  background-size: 200% auto;
+  animation: gradient-shift-error 5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@keyframes gradient-shift-correct {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-shift-erasure {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-shift-error {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.label-section {
+  text-align: center;
+  flex: 1;
+}
+
+.area-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  position: relative; /* Needed for absolute positioning of the pseudo-element */
+}
+
+
+
+.area-box {
+  flex: 1;
+  min-width: 250px;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.area-box h2 {
+  margin-top: 0;
+}
+
+.explanation-box {
+  position: relative;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  padding: 1rem 1rem 1rem 1.25rem;
+  margin-top: 1rem;
+
+  /* ✅ Center it */
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+
+  /* Optional max-width for better readability */
+  max-width: 800px;
+
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+
+.explanation-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: linear-gradient(180deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  animation: gradient-shift-box 5s ease infinite;
+  box-shadow: 0 0 10px rgba(255, 204, 112, 0.5);
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+}
+
+@keyframes explanation-dot-gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes gradient-shift-box {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.explanation-box ul {
+  padding-left: 1rem;
+  margin: 0.5rem 0;
+}
+
+.explanation-box li {
+  margin-bottom: 0.4rem;
+}
+
+.explanation-box ul {
+  padding-left: 1.25rem; /* or adjust as needed */
+  margin-left: 0;
+  text-align: left;           
+  list-style-position: outside;
+}
+
+
+.visualization-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.miniplot-container {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin-right: 10px;
+}
+
+.fullplot-container {
+  width: 100%;
+  min-height: 400px;
+}
+
+.bec-container {
+  flex-grow: 1;
+  padding-top: 20vh;
+}
+
+.impbieec-container {
+  flex-grow: 1;
+}
+
+
+.view-container {
+  width: 100%;
+  position: relative;
+}
+
+/* Ensure containers maintain their size when hidden */
+.plot-container[style*="display:none"] {
+  visibility: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.area-box[style*="display:none"] {
+  visibility: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.component-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.component-block {
+  flex: 1 1 10vw;
+  padding: 1vw 0.1vh;
+  border-radius: 10em;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Add these styles to your CSS file to enhance legend interactivity */
+
+/* Highlight legend items on hover to show they're clickable */
+.legend .traces .legendtoggle {
+  cursor: pointer;
+}
+
+/* Add a subtle hover effect to legend items */
+.legend .traces:hover {
+  opacity: 0.8;
+}
+
+/* When a trace is toggled off, make the legend item more transparent */
+.legend .traces[style*="opacity: 0.2"] {
+  opacity: 0.5;
+}
+
+/* Optional: Add a tooltip to the legend hover */
+.legend .traces .legendtoggle:hover::after {
+  content: "Click to toggle";
+  position: absolute;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.legend .traces .legendtoggle:hover:hover::after {
+  opacity: 1;
+}
+
+/* Make the legend itself slightly more distinct */
+.js-plotly-plot .legend {
+  transition: opacity 0.3s ease;
+  border-radius: 5px;
+}
+
+.js-plotly-plot .legend:hover {
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+
+.mini-bar-overlay {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.mini-bar {
+  position: relative;
+  display: flex;
+  height: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: auto;
+  width: 90%; /* to center it slightly smaller than main bar */
+}
+
+.mini-blue {
+  background: rgba(66, 135, 245, 0.9);
+  height: 100%;
+}
+
+.mini-red {
+  background: rgba(245, 66, 66, 0.9);
+  height: 100%;
+}
+
+
+.js-plotly-plot .xtick text,
+.js-plotly-plot .ytick text,
+.js-plotly-plot .xaxis-title,
+.js-plotly-plot .yaxis-title {
+  fill: white !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  font-family: Arial, sans-serif;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  padding: 10px;
+  transition: opacity 0.3s ease;
+  user-select: none;
+  z-index: 10;
+}
+
+.nav-arrow.left {
+  left: 10px;
+}
+
+.nav-arrow.right {
+  right: 10px;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-dot.active {
+  background: linear-gradient(180deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  box-shadow: 0 0 6px rgba(255, 204, 112, 0.8);
+}
+
+.dot-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 8px;
+}
+
+/* Add this new CSS to your existing styles */
+
+/* COMPLETELY ISOLATED Error/Erasure Toggle - Override ALL inherited styles */
+
+/* Error/Erasure Toggle Container */
+.error-erasure-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 15px 0;
+  font-weight: 500;
+}
+
+/* Text labels for the toggle */
+.toggle-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.toggle-label.active {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.toggle-label.inactive {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* COMPLETELY override toggle switch for Error/Erasure - no inheritance */
+.error-erasure-toggle .toggle-switch {
+  width: 50px !important;
+  height: 24px !important;
+  position: relative;
+}
+
+.error-erasure-toggle .toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* FORCE override all background and pseudo-element styles */
+.error-erasure-toggle .toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #00ff26 !important; /* Force blue for Erasure mode */
+  background-image: none !important;
+  background-color: #00ff26 !important;
+  transition: .4s;
+  border-radius: 24px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* COMPLETELY remove inherited ::before and create our own */
+.error-erasure-toggle .toggle-slider::before {
+  display: none !important; /* Hide inherited ::before */
+}
+
+/* COMPLETELY remove inherited ::after */
+.error-erasure-toggle .toggle-slider::after {
+  display: none !important; /* Hide inherited ::after */
+}
+
+/* Create our own unique slider dot - START ON RIGHT SIDE */
+.error-erasure-toggle .toggle-slider::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  right: 2px; /* START on the right side (Erasure position) */
+  top: 2px;
+  background-color: white !important;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Checked state - orange background */
+.error-erasure-toggle input[type="checkbox"]:checked + .toggle-slider {
+  background: #C850C0 !important; /* Force orange for Error mode */
+  background-image: none !important;
+  background-color: #C850C0 !important;
+}
+
+/* Move our custom slider dot when checked - MOVE TO LEFT */
+.error-erasure-toggle input[type="checkbox"]:checked + .toggle-slider::after {
+  transform: translateX(-24px) !important; /* Move LEFT when checked (Error mode) */
+}
+
+/* Hover effects */
+.error-erasure-toggle .toggle-slider:hover {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3) !important;
+}
+
+
+.explanation-box {
+  position: relative;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  padding: 1rem 3rem 3rem 1.25rem; /* Extra bottom padding for dots */
+  margin-top: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  max-width: 800px;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  transition: all 0.3s ease;
+  overflow: visible; /* Allow arrows to be visible outside */
+}
+
+
+/* Navigation Arrows */
+.explanation-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  padding: 15px;
+  transition: all 0.3s ease;
+  user-select: none;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.explanation-nav.left {
+  left: -4vw;
+}
+
+.explanation-nav.right {
+  right: -4vw;
+}
+
+.explanation-nav:hover {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 204, 112, 0.4);
+}
+
+.explanation-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Content Area */
+.explanation-content {
+  transition: opacity 0.3s ease;
+  min-height: 300px;
+}
+
+.explanation-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.2em;
+  display:inline-block;
+}
+
+.explanation-body {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.3s ease;
+}
+
+/* Dot Navigation */
+.explanation-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.explanation-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border: 2px solid transparent;
+}
+
+.explanation-dot:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.2);
+}
+
+.explanation-dot.active {
+  box-shadow: 0 0 10px rgba(255, 204, 112, 0.6);
+  transform: scale(1.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  animation: -explanation-dot-gradient 5s ease infinite;
+}
+
+@keyframes explanation-dot-gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.explanation-dot.active::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4158D0, #C850C0, #FFCC70);
+  z-index: -1;
+  opacity: 0.3;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Color chip styling for content */
+.color-chip {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.color-chip.blue {
+  background: linear-gradient(90deg, #4d6afb 0%, #00f7ff 50%, #6d34ff 100%);
+}
+
+.color-chip.red {
+  background: linear-gradient(90deg, #fb4d4d 0%, #ff4000 50%, #eb0000 100%);
+}
+
+.color-chip.purple {
+  background: linear-gradient(90deg, #923b8c 0%, #C850C0 50%, #923b8c 100%);
+}
+
+.color-chip.green {
+  background: linear-gradient(90deg, #00ff26 0%, #2ecc71 50%, #00ff26 100%);
+}
+
+.color-chip.white {
+  background: linear-gradient(90deg, #d8d8d8 0%, #ffffff 50%, #d5d5d5 100%);
+}
+
+.color-chip.yellow {
+  background: linear-gradient(90deg, #c8bb00 0%, #ffee00 50%, #fff024 100%);
+}
+
+
+/* Formula explanation styling */
+.formula-explanation {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  border-left: 3px solid #C850C0;
+}
+
+.color-key {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* Animation for active dot glow */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+/* Content transition animations */
+.explanation-box.transitioning .explanation-body {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .explanation-box {
+    padding: 1rem 1rem 3rem 1rem;
+    margin: 1rem 10px;
+  }
+  
+  .explanation-nav {
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+  }
+  
+  .explanation-nav.left {
+    left: -20px;
+  }
+  
+  .explanation-nav.right {
+    right: -20px;
+  }
+  
+  .explanation-title {
+    font-size: 1.5rem;
+  }
+  
+  .explanation-dot {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .explanation-dots {
+    gap: 8px;
+  }
+}
+
+/* Ensure existing animation works */
+@keyframes gradient-shift-box {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+
+.floating-help-button {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 50px;
+  height: 50px;
+  background: rgba(69, 69, 69, 0.8);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  backdrop-filter: blur(5px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  user-select: none;
+}
+
+.floating-help-button:hover {
+  background: rgba(196, 80, 192, 0.9);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(196, 80, 192, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.floating-help-button:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .floating-help-button {
+    bottom: 20px;
+    left: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+}
+
+/* Hide button when explanations are in view */
+.floating-help-button.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+  .disclaimer {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    font-weight: bold;
+    border-radius: 6px;
+  }
+  .disclaimer.normal {
+    background-color: rgba(255, 165, 0, 0.1);
+    border-left: 4px solid orange;
+    color: #ff8800;
+  }
+
+.disclaimer.impulsive {
+  position: relative; 
+  background: linear-gradient(45deg, 
+            rgba(65, 88, 208, 0.3) 0%, 
+            rgba(200, 80, 192, 0.3) 50%, 
+            rgba(255, 204, 112, 0.3) 100%);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  overflow: hidden; 
+}
+
+.disclaimer.impulsive::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: linear-gradient(180deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  animation: gradient-shift-box 5s ease infinite;
+  box-shadow: 0 0 10px rgba(255, 204, 112, 0.5);
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+}
+
+.logo {
+  width: 2em;
+  height: auto;
+  margin-bottom: -0.5em;
+}
+
+.tau-mode-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 15px 0;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tau-mode-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.tau-mode-label:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tau-mode-label.active {
+  color: #ffffff;
+  font-weight: bold;
+  border-color: var(--active-color);
+  box-shadow: 0 0 10px var(--active-color-alpha);
+  background: var(--active-background);
+}
+
+.tau-mode-label[data-mode="capacity"].active {
+  --active-color: #FF6600;
+  --active-color-alpha: rgba(255, 102, 0, 0.3);
+  --active-background: rgba(255, 102, 0, 0.2);
+}
+
+.tau-mode-label[data-mode="error"].active {
+  --active-color: #C850C0;
+  --active-color-alpha: rgba(200, 80, 192, 0.3);
+  --active-background: rgba(200, 80, 192, 0.2);
+}
+
+.tau-mode-label[data-mode="erasure"].active {
+  --active-color: #00FF26;
+  --active-color-alpha: rgba(0, 255, 38, 0.3);
+  --active-background: rgba(0, 255, 38, 0.2);
+}
+
+.tau-graph-container {
+  flex-grow: 1;
+  transition: all 0.3s ease;
+}
+
+.capacity-mode-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 10px;
+  margin-top: 4em;
+  gap: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.capacity-mode-label {
+  font-size: 1em;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.capacity-mode-label[data-mode="erasureprobability"].active {
+  background: rgba(0, 255, 38, 0.2);
+  border-color: #00FF26;
+  box-shadow: 0 0 10px rgba(0, 255, 38, 0.3);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.capacity-mode-label[data-mode="errorprobability"].active {
+  background: rgba(200, 80, 192, 0.2);
+  border-color: #C850C0;
+  box-shadow: 0 0 10px rgba(200, 80, 192, 0.3);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.capacity-mode-label.inactive {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.capacity-mode-label.inactive:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-0.5px);
+}
+
+/* Remove/hide the old error-erasure-toggle styles */
+.error-erasure-toggle {
+  display: none !important;
+}
+
+
+
+.bch-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.bch-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.bch-parameter-group {
+  border-radius: 10px;
+  padding: 15px;
+  min-height: 140px; /* Set minimum height to make them equal */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bch-parameter-group h3 {
+  letter-spacing: 1px;
+}
+
+.parameter-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parameter-control label {
+  display: flex;
+  padding: 1em;
+  align-items: center;
+  gap: 10px;
+}
+
+.calculated-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Force 2 columns */
+  grid-template-rows: 1fr 1fr;    /* Force 2 rows */
+  gap: 15px;
+  margin: 20px 0;
+  max-width: 600px; /* Limit total width */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.calculated-value {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+.indent {
+  margin-left: 20px;
+}
+.dynamic {
+  font-weight: bold;
+}
+
+.calculated-value .label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.calculated-value .value {
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(0deg, #8e8400 0%, #ffee00 50%, #fff024 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.bch-performance-summary {
+  position: relative; 
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  overflow: hidden; 
+}
+
+.bch-performance-summary::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: linear-gradient(180deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  animation: gradient-shift-box 5s ease infinite;
+  box-shadow: 0 0 10px rgba(255, 204, 112, 0.5);
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+}
+
+
+.performance-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.performance-metric:last-child {
+  border-bottom: none;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.metric-value {
+  font-weight: bold;
+  background: linear-gradient(0deg, #8e8400 0%, #ffee00 50%, #fff024 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.preset-buttons {
+  display: flex;
+  margin: auto;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.preset-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.preset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.warning-text {
+  color: #FF6B6B;
+  background-color: rgba(255, 0, 0, 0.1); 
+  border-left: 4px solid red;
+  padding: 10px 15px;
+  margin-left: 1vw;
+  margin-right: 1vw ;
+  margin-bottom: auto;
+  font-size: 0.95em;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.hidden {
+  display: none;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+
+/* Add these styles to your existing CSS file */
+
+/* BCH Performance Summary */
+.bch-title {
+  margin: 0 0 15px 0;
+  color: #FFD700;
+}
+
+.bch-formula-section {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.bch-formula-title {
+  margin: 0 0 10px 0;
+  color: #FFD700;
+}
+
+/* General Formula Display */
+.formula-display {
+  position: relative; 
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px; 
+  overflow: hidden; 
+}
+
+.formula-display:before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: linear-gradient(180deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  animation: gradient-shift-box 5s ease infinite;
+  box-shadow: 0 0 10px rgba(255, 204, 112, 0.5);
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+}
+
+
+.formula-content {
+  color: #DDDDDD;
+}
+
+.formula-subscript {
+  color: #FFD700;
+}
+
+.formula-description {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 columns */
+  grid-template-rows: repeat(2, auto);    /* 2 rows */
+  gap: 4px 12px;                           /* Optional: spacing */
+  font-style: italic;
+  margin-top: 0.5vh;
+  text-align: center;
+}
+
+
+/* Dynamic Formula Display */
+.dynamic-formula-display {
+  position: relative; 
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  overflow: hidden; 
+}
+
+.dynamic-formula-display:before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background: linear-gradient(180deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+  animation: gradient-shift-box 5s ease infinite;
+  box-shadow: 0 0 10px rgba(255, 204, 112, 0.5);
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+}
+
+.formula-values {
+  margin: 5px 0;
+}
+
+.formula-constraint {
+  color: #ff8800;
+  background-color: rgba(255, 162, 0, 0.1); 
+  border-left: 4px solid orange;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+/* Value Color Coding */
+.error-value {
+  color: #FF6666;
+}
+
+.erasure-value {
+  color: #66FF66;
+}
+
+.correct-value {
+  color: #6666FF;
+}
+
+/* Code Parameters Grid */
+.code-parameters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.parameter-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.parameter-formula {
+  color: #FFD700;
+}
+
+.parameter-value {
+  color: #FFF;
+}
+
+/* Performance Metrics */
+.performance-metrics {
+  margin-top: 15px;
+}
+
+.performance-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.performance-metric:last-child {
+  border-bottom: none;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.metric-value {
+  font-weight: bold;
+  color: #FFD700;
+}
+
+/* Specific metric value colors */
+.success-rate {
+  color: #88FF88;
+}
+
+.error-rate {
+  color: #FF6666;
+}
+
+.info-rate {
+  color: #FFD700;
+}
+
+.capacity-rate {
+  color: #66DDFF;
+}
+
+/* Channel State Section */
+.channel-state {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+/* Example Calculation */
+.example-calculation {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.example-title {
+  color: #88FF88;
+  margin-bottom: 5px;
+}
+
+.example-content {
+  color: #CCCCCC;
+  font-family: 'Courier New', monospace;
+}
+
+.example-continuation {
+  color: #FFD700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .code-parameters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .formula-content {
+    font-size: 12px;
+  }
+  
+  .example-content {
+    font-size: 10px;
+  }
+}
+
+.bch-graph-container {
+  width: 400px;
+  height: 400px;
+  margin: 2vh auto; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  margin-top: 4vh; /* Add top margin to separate from toggle */
+}
+
+
+.bch-mode-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 10px;
+  margin-bottom: 5em; /* Increased bottom margin for spacing */
+  gap: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  justify-content: center;
+  align-items: center;
+}
+
+.bch-mode-label {
+  font-size: 1em;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background: transparent;
+}
+
+/* Inactive state (default) */
+.bch-mode-label.inactive {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border-color: transparent;
+}
+
+.bch-mode-label.inactive:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-0.5px);
+}
+
+/* Active states for different modes */
+.bch-mode-label.active[data-mode="success"] {
+  background: rgba(0, 255, 0, 0.2);
+  border-color: #00FF00;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  color: white;
+  font-weight: bold;
+  transform: translateY(-1px);
+}
+
+.bch-mode-label.active[data-mode="error"] {
+  background: rgba(255, 68, 68, 0.2);
+  border-color: #FF4444;
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+  color: white;
+  font-weight: bold;
+  transform: translateY(-1px);
+}
+
+.bch-mode-label.active[data-mode="capacity"] {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #FFD700;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  color: white;
+  font-weight: bold;
+  transform: translateY(-1px);
+}
+
+/* Add hover effects for active states */
+.bch-mode-label.active:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 0 15px currentColor;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bch-mode-toggle {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+  
+  .bch-mode-label {
+    width: 100%;
+    text-align: center;
+    padding: 10px 20px;
+  }
+}
+
+.probability-clarification{
+  position: relative; 
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  overflow: hidden; 
+}
+
+.tau-mode-label[data-mode="snr"].active {
+  --active-color: #fa8072;
+  --active-color-alpha: #fa80724d;
+  --active-background: #fa807220;
+}
+
+.tau-mode-label[data-mode="snr"]:after {
+  content: "★";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 8px;
+  color: #fa8072;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tau-mode-label[data-mode="snr"]:hover:after,
+.tau-mode-label[data-mode="snr"].active:after {
+  opacity: 1;
+}
+
+@keyframes dash-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 24; }
+}
+
+svg path[stroke-dasharray="8,4"] {
+  animation: dash-flow 4s linear infinite;
+}
+
+
+/* SNR Toggle Styles - Only visible in baseline mode */
+.snr-toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 8px 15px;
+  background: rgba(250, 128, 114, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(250, 128, 114, 0.2);
+  transition: all 0.3s ease;
+}
+
+.snr-toggle-container:hover {
+  background: rgba(250, 128, 114, 0.15);
+  border-color: rgba(250, 128, 114, 0.3);
+}
+
+.snr-toggle-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  user-select: none;
+}
+
+/* Override toggle switch colors for SNR */
+.snr-toggle-container .toggle-switch {
+  width: 50px;
+  height: 26px;
+}
+
+.snr-toggle-container .toggle-slider {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 26px;
+}
+
+.snr-toggle-container .toggle-slider:before {
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.snr-toggle-container input:checked + .toggle-slider {
+  background: linear-gradient(90deg, #fa8072 0%, #ff6b6b 50%, #fa8072 100%);
+}
+
+.snr-toggle-container input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+/* SNR curve specific styling */
+.snr-curve-overlay {
+  opacity: 0.8;
+  filter: drop-shadow(0 0 2px rgba(250, 128, 114, 0.5));
+}
+
+/* Enhanced dash animation for SNR curve */
+@keyframes snr-dash-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 24; }
+}
+
+svg path[stroke-dasharray="8,4"][stroke*="#fa8072"],
+svg path[stroke-dasharray="8,4"][stroke*="snrCurveGradient"] {
+  animation: snr-dash-flow 4s linear infinite;
+}
+
+/* Subtle glow effect for SNR curve */
+.snr-curve-glow {
+  filter: drop-shadow(0 0 3px rgba(250, 128, 114, 0.6));
+}
+
+/* Tooltip enhancement for SNR values */
+.svg-tooltip.snr-tooltip {
+  border-color: #fa8072;
+  background: rgba(250, 128, 114, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+/* Legend styling for dual curves */
+.dual-curve-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.legend-line.primary {
+  background: var(--primary-curve-color);
+}
+
+.legend-line.snr {
+  background: #fa8072;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #fa8072,
+    #fa8072 8px,
+    transparent 8px,
+    transparent 12px
+  );
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .snr-toggle-container {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+  }
+  
+  .snr-toggle-label {
+    font-size: 13px;
+    text-align: center;
+  }
+  
+  .dual-curve-legend {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.impulsive-noise-info {
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 10px;
+        border-left: 4px solid #4158D0;
+    }
+
+    .impulsive-noise-info h4 {
+        margin: 0 0 8px 0;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .param-display {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 8px;
+        font-family: monospace;
+        font-size: 12px;
+    }
+
+    .param-display span {
+        background: white;
+        padding: 2px 6px;
+        border-radius: 3px;
+        border: 1px solid #ddd;
+    }
+
+    .color-indicator {
+        border-radius: 3px;
+        transition: background-color 0.1s ease;
+    }
+
+    /* Animated gradient background for the mode label (optional visual enhancement) */
+    .mode-toggle:has(input:checked) {
+        background: linear-gradient(45deg, 
+            rgba(65, 88, 208, 0.3) 0%, 
+            rgba(200, 80, 192, 0.3) 50%, 
+            rgba(255, 204, 112, 0.3) 100%);
+        padding: 4px 8px;
+        border-radius: 4px;
+        animation: gradient-shift 3s ease-in-out infinite;
+    }
+
+    @keyframes gradient-shift-bg {
+        0%, 100% { 
+            background: linear-gradient(45deg, 
+                rgba(65, 88, 208, 0.3) 0%, 
+                rgba(200, 80, 192, 0.3) 50%, 
+                rgba(255, 204, 112, 0.3) 100%);
+        }
+        33% { 
+            background: linear-gradient(45deg, 
+                rgba(255, 204, 112, 0.3) 0%, 
+                rgba(65, 88, 208, 0.3) 50%, 
+                rgba(200, 80, 192, 0.3) 100%);
+        }
+        66% { 
+            background: linear-gradient(45deg, 
+                rgba(200, 80, 192, 0.3) 0%, 
+                rgba(255, 204, 112, 0.3) 50%, 
+                rgba(65, 88, 208, 0.3) 100%);
+        }
+    }
+
+.impulsive-capacity-mode-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 15px 0;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.impulsive-capacity-mode-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.impulsive-capacity-mode-label:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.impulsive-capacity-mode-label.active {
+  color: #ffffff;
+  font-weight: bold;
+  border-color: var(--active-color);
+  box-shadow: 0 0 10px var(--active-color-alpha);
+  background: var(--active-background);
+}
+
+.impulsive-capacity-mode-label[data-mode="with_upper"].active {
+  --active-color: #00FF26;
+  --active-color-alpha: rgba(0, 255, 38, 0.3);
+  --active-background: rgba(0, 255, 38, 0.2);
+}
+
+.impulsive-capacity-mode-label[data-mode="no_upper"].active {
+  --active-color: #FF6600;
+  --active-color-alpha: rgba(255, 102, 0, 0.3);
+  --active-background: rgba(255, 102, 0, 0.2);
+}
+
+.impulsive-capacity-container {
+  flex-grow: 1;
+  transition: all 0.3s ease;
+  margin-bottom: 2em; /* Add bottom margin for spacing */
+}
+
+
+.threshold-label-container label,
+.impulsive-q-label-container label,
+.impulsive-k-label-container label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+
+.impulsive-q-slider-wrapper input[type="range"] {
+  width: 100%;
+  background: linear-gradient(90deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+}
+
+.impulsive-q-label-container input[type="number"] {
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid #C850C0;
+  background-color: rgba(30, 30, 30, 0.8);
+  color: inherit;
+  text-align: center;
+}
+
+.k-tooltip {
+  cursor: help;
+  color: #FFD700;
+  font-size: 14px;
+}
+
+.k-guidance {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.k-category {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #AAA;
+  transition: all 0.2s ease;
+}
+
+.k-category.active {
+  background: var(--active-bg);
+  color: var(--active-color);
+  font-weight: bold;
+}
+
+impulsive-xaxis-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .xaxis-toggle-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        .xaxis-toggle-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 4px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            min-width: 140px;
+            height: 40px;
+        }
+
+        .xaxis-toggle-button:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .xaxis-option {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .xaxis-option.tau {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .xaxis-option.alpha {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Active state background slider */
+        .xaxis-toggle-button::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+            border-radius: 18px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+            z-index: 1;
+        }
+
+        /* When alpha is active, slide the background to the right */
+        .xaxis-toggle-button.alpha-active::before {
+            transform: translateX(100%);
+            background: linear-gradient(135deg, #C850C0 0%, #FF6600 100%);
+            box-shadow: 0 2px 8px rgba(200, 80, 192, 0.3);
+        }
+
+        /* Active text styling */
+        .xaxis-toggle-button.tau-active .xaxis-option.tau,
+        .xaxis-toggle-button.alpha-active .xaxis-option.alpha {
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Subtle animation */
+        @keyframes toggle-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.2); }
+            50% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+        }
+
+        .xaxis-toggle-button.tau-active::before {
+            animation: toggle-glow 3s ease-in-out infinite;
+        }
+
+        .xaxis-toggle-button.alpha-active::before {
+            animation: toggle-glow 3s ease-in-out infinite;
+        }
+
+/* New style for the α < τ warning, inspired by the disclaimer style */
+.warning-text-small {
+  color: #FFD700;
+  font-size: 0.8em;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: linear-gradient(45deg, rgba(200, 80, 192, 0.2) 0%, rgba(255, 102, 0, 0.2) 100%);
+  border-left: 3px solid #FF6600;
+}
+
+/* New specific styles for the Alpha slider */
+.alpha-slider-container input[type="range"] {
+  background: linear-gradient(135deg, #C850C0 0%, #FF6600 100%);
+}
+
+.alpha-slider-container input[type="number"] {
+  border-color: #FF6600;
+}
+
+.alpha-slider-container input[type="range"]::-webkit-slider-thumb {
+  border-color: #FF6600;
+}
+
+.alpha-slider-container input[type="range"]::-moz-range-thumb {
+  border-color: #FF6600;
+}
+
+.text-gradient {
+  display: inline-block;        /* isolate */
+  position: relative;           /* enable z-index */
+  z-index: 1;                   /* above any decorative ::before */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent; /* Safari/Chrome */
+  color: transparent;           /* Firefox */
+  isolation: isolate;           /* new stacking context */
+  pointer-events: auto;         /* keep tooltips/hover working on the text */
+}
+
+/* keep your animations working without letting parent hovers override */
+.text-gradient:hover {
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.explanation-box,
+.bch-performance-summary,
+.formula-display,
+.dynamic-formula-display { position: relative; isolation: isolate; }
+
+.explanation-box::before,
+.bch-performance-summary::before,
+.formula-display::before,
+.dynamic-formula-display::before {
+  z-index: -1;        /* ensure behind text */
+  pointer-events: none;
+}
+
+/* Add these styles to your existing CSS */
+
+.impulsive-3d-container {
+  border-radius: 12px;
+  padding: 1vw;
+  backdrop-filter: blur(10px);
+  max-width: 400px; /* fixed reasonable limit */
+  width: 100%; /* keep responsive */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centers children */
+  justify-content: center;
+}
+
+
+
+.impulsive-3d-description {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.impulsive-3d-controls {
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.control-group label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.control-group select {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 14px;
+  min-width: 180px;
+}
+
+.control-group select:focus {
+  outline: none;
+  border-color: #C850C0;
+  box-shadow: 0 0 0 2px rgba(200, 80, 192, 0.2);
+}
+
+.visualization-toggles {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.plot-container-3d {
+  border-radius: 8px;
+  padding: 10px;
+  margin: 15px 0;
+  max-width: 100%;
+  height: 100%;
+}
+
+.impulsive-3d-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.policy-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.policy-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 15px;
+  border-left: 3px solid;
+  transition: all 0.3s ease;
+  font-size: 0.9em;
+}
+
+.policy-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.policy-with-upper {
+  border-left-color: #00FF26;
+}
+
+.policy-no-upper {
+  border-left-color: #FF6600;
+}
+
+.policy-card h4 {
+  margin-top: 0;
+  font-size: 1.1em;
+  margin-bottom: 10px;
+}
+
+.policy-card p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.policy-card ul {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  padding-left: 20px;
+}
+
+.policy-card li {
+  margin-bottom: 5px;
+}
+
+.interpretation-guide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9em;
+}
+
+.interpretation-guide h4 {
+  margin-top: 0;
+  color: #C850C0;
+  margin-bottom: 15px;
+}
+
+.interpretation-guide ul {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.interpretation-guide li {
+  margin-bottom: 8px;
+}
+
+.interpretation-guide strong {
+  color: white;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+  .policy-comparison {
+    grid-template-columns: 1fr;
+  }
+  
+  .control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .visualization-toggles {
+    justify-content: center;
+  }
+  
+  .control-group select {
+    min-width: 100%;
+  }
+  
+  .plot-container-3d {
+    height: 300px; /* Smaller on mobile */
+    padding: 8px;
+  }
+  
+  .impulsive-3d-container {
+    padding: 15px;
+    margin: 10px 0;
+  }
+  
+  .policy-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plot-container-3d {
+    height: 250px; /* Even smaller on very small screens */
+  }
+  
+  #impulsive-3d-plot {
+    height: 230px !important;
+  }
+}
+
+
+.plot-container-3d {
+  position: relative;
+  overflow: hidden;
+}
+
+.plot-container-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(200, 80, 192, 0.03), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+viz-two-up {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  justify-items: center;   /* center each grid item */
+  align-items: start;
+  max-width: 1200px;       /* hard clamp for the whole section */
+  width: min(92vw, 1200px);
+  margin: 2vh auto;          /* center the section on the page */
+  padding-inline: 12px;
+  box-sizing: border-box;
+}
+
+/* Stop parent flex containers elsewhere from stretching children */
+.viz-two-up > * {
+  min-width: 0;           /* avoid inherited min-width pushing layout */
+}
+
+
+.impulsive-capacity-mode-label[data-mode="3d_surface"].active {
+  --active-color: #C850C0;
+  --active-color-alpha: rgba(200, 80, 192, 0.3);
+  --active-background: rgba(200, 80, 192, 0.2);
+}
+
+.impulsive-capacity-mode-label[data-mode="2d_heatmap"].active {
+  --active-color: #4158D0;
+  --active-color-alpha: rgba(65, 88, 208, 0.3);
+  --active-background: rgba(65, 88, 208, 0.2);
+}
+
+/* Layout for the custom controls */
+.impulsive-controls-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.control-group-label {
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  min-width: 40px;
+  flex-shrink: 0;
+}
+
+.control-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Responsive adjustments for smaller 3D container */
+@media (max-width: 1400px) {
+  .control-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .control-group-label {
+    min-width: auto;
+  }
+  
+  .impulsive-capacity-mode-label {
+    font-size: 11px;
+    padding: 5px 10px;
+    min-width: 70px;
+  }
+}
+
+/* Impulsive BCH Section Styling */
+.impulsive-bch-section {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.impulsive-bch-section .bch-toggle-container {
+  margin-bottom: 20px;
+}
+
+
+/* Impulsive BCH Performance Summary */
+.impulsive-bch-performance-summary {
+  position: relative; 
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  overflow: hidden; 
+}
+
+.impulsive-bch-performance-summary .performance-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.impulsive-bch-performance-summary .performance-metric:last-child {
+  border-bottom: none;
+}
+
+.impulsive-bch-performance-summary .metric-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.impulsive-bch-performance-summary .metric-value {
+  background: linear-gradient(135deg, #4f6bf9, #C850C0, #FFCC70);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Policy Control Styling */
+.policy-control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.radio-label:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.radio-label input[type="radio"] {
+  margin: 0;
+}
+
+/* Impulsive BCH Graph Container */
+.impulsive-bch-graph-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  padding: 10px;
+  max-width: 95%; 
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Impulsive-specific formula styling */
+.impulsive-bch-section .formula-display {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.impulsive-bch-section .dynamic-formula-display {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.impulsive-params {
+  margin-top: 10px;
+  padding: 8px;
+background: linear-gradient(135deg, #4f6bf933, #C850C033, #ffcd7033);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+
+/* Warning text for impulsive section */
+.impulsive-bch-section .warning-text {
+  background: rgba(255, 68, 68, 0.15);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  color: #FF4444;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+
+.impulsive-bch-section .calculated-value .label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.impulsive-bch-section .calculated-value .value {
+  background: linear-gradient(135deg, #4f6bf9, #C850C0, #FFCC70);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+/* Fade-in animation for impulsive section */
+.impulsive-bch-section .fade-in {
+  animation: fadeInImpulsive 0.5s ease-in-out;
+}
+
+@keyframes fadeInImpulsive {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design for impulsive section */
+@media (max-width: 768px) {
+  .impulsive-bch-section {
+    padding: 15px;
+  }
+  
+  .policy-control {
+    gap: 8px;
+  }
+  
+  .radio-label {
+    font-size: 13px;
+  }
+  
+  .impulsive-bch-performance-summary .performance-metric {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+/* Special styling for formula subscripts in impulsive section */
+.impulsive-bch-section .formula-content sub {
+  background: linear-gradient(135deg, #4f6bf98e, #C850C08e, #ffcd708e);
+  font-weight: bold;
+}
+
+.impulsive-bch-section .dynamic {
+  font-weight: bold;
+  background: linear-gradient(135deg, #4f6bf98e, #C850C08e, #ffcd708e);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.acknowledgement-section {
+            color: #E5E7EB; /* Light gray text */
+            border-radius: 16px;
+            padding: 32px 40px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        /* --- Author Info --- */
+        .author-name {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0 0 4px 0;
+        }
+
+        .author-title {
+            font-size: 1rem; /* 16px */
+            font-weight: 400;
+            color: #9CA3AF; /* Muted gray */
+            margin: 0 0 24px 0;
+        }
+
+        /* --- Social Links --- */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px; /* Space between icons */
+            margin-bottom: 28px;
+        }
+
+        .social-links a {
+            color: #9CA3AF;
+            transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+
+        .social-links a:hover {
+            color: #FFFFFF;
+            transform: scale(1.1);
+        }
+
+        .social-links svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* --- Separator --- */
+        .separator {
+            border: 0;
+            height: 1px;
+            background-color: rgba(112, 128, 144, 0.40);
+            margin: 0 auto 28px auto;
+            width: 80%;
+        }
+
+        /* --- Special Thanks Section --- */
+        .special-thanks h4 {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 500;
+            color: #FFFFFF;
+            margin: 0 0 8px 0;
+        }
+
+        .special-thanks p {
+            font-size: 0.95rem; /* Slightly smaller */
+            color: #D1D5DB;
+            line-height: 1.6;
+            margin: 4px 0;
+        }
+        .intro-text {
+            font-size: 0.95rem;      /* 15.2px */
+            color: #D1D5DB;          /* Softer gray for readability */
+            line-height: 1.6;
+            margin: 0 0 16px 0;     /* Replaces <br> for spacing */
+            text-align: left;       /* Left-align for easier reading of paragraphs */
+        }
+
+        .intro-text.call-to-action {
+            margin-bottom: 32px; /* Adds more space before the "Made By" section */
+        }
+
+        /* --- Add these new styles to your CSS file --- */
+
+/* 1. Enable Smooth Scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
+}
+
+.credits-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid #c850c0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    user-select: none;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.credits-button:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #C850C0 50%, #764ba2 75%, #667eea 100%);
+    background-size: 200% 200%;
+    animation: gradient-scroll 3s ease infinite;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.credits-button:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes gradient-scroll {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .credits-button {
+        padding: 10px 20px;
+        font-size: 14px;
+        margin: 15px auto;
+    }
+}
+
+.header-container {
+    position: relative;
+    padding: 40px 20px 60px 20px;
+    margin-bottom: 40px;
+    /* Create the bevel shadow effect */
+    /* Subtle border for definition */
+    border-bottom: 5px solid rgba(255, 255, 255, 0.1);
+  
+}
+
+
+/* Ensure content within maintains proper spacing */
+.header-container h1,
+.header-container .description,
+.header-container .intro-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* Optional: Enhance the credits button within the elevated header */
+.header-container .credits-button {
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.header-container .credits-button:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header-container {
+        padding: 30px 15px 50px 15px;
+        margin-bottom: 30px;
+    }
+    
+    .header-container .description {
+        padding-right: 5vw !important;
+        padding-left: 5vw !important;
+    }
+}
