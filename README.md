@@ -38,7 +38,7 @@ For channels characterized by infrequent but large-amplitude disturbances, we in
 
 Through gradient-based analysis, we quantify how outer threshold importance evolves:
 - **Low-impulse scenarios**: 1-2% capacity impact
-- **Heavy-impulse environments**: 40-50% capacity impact
+- **Heavy-impulse environments**: 30-40% capacity impact
 
 This reveals critical design insights for adaptive erasure strategies in varying noise conditions.
 
