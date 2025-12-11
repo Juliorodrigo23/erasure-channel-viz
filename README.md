@@ -134,9 +134,8 @@ The tool enables direct comparison of:
 ## Research Contributions
 
 1. **Unified Framework**: Connects erasure channel theory, coding theory, and interactive visualization
-2. **Dual-Threshold Innovation**: Novel approach for impulsive noise with quantifiable performance gains
-3. **Gradient Impact Metrics**: New methodology for threshold sensitivity analysis
-4. **Open-Source Platform**: Extensible codebase for research and education
+2. **Dual-Threshold Innovation**: Novel approach for impulsive noise with quantifiable performance gains (Michael Schleppy)
+3. **Open-Source Platform**: Extensible codebase for research and education
 
 ## Code Structure
 
@@ -161,24 +160,9 @@ github-readme/
 - Node.js & npm
 - wasm-pack
 
-### Installation
+### Website
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/erasure-channel-explorer.git
-cd erasure-channel-explorer
-
-# Build Rust/WASM backend
-cd rust-compute
-wasm-pack build --target web
-
-# Install frontend dependencies
-cd ..
-npm install
-
-# Run development server
-npm run dev
-```
+https://to-erase-or-not-to-erase.com/
 
 ## Usage Examples
 
@@ -200,7 +184,6 @@ npm run dev
 ## Future Directions
 
 - **Adaptive thresholding**: Machine learning-based threshold selection
-- **Multi-level modulation**: Extension to M-ary signaling
 - **Fading channels**: Time-varying impulsive noise models
 - **Rateless codes**: Integration with fountain codes (LT, Raptor)
 - **Quantum erasure channels**: Modeling decoherence in qubit systems
@@ -214,7 +197,7 @@ If you use this work in your research, please cite:
   title={Tool For Exploring Erasure Thresholds in Noisy Binary Communication Channels: Analyzing Trade-Offs Between Erasure and Bit-Flip Errors for Improved Reliability and Capacity},
   author={Contreras, Julio},
   year={2025},
-  school={[Your University]}
+  school={Rutgers University}
 }
 ```
 
@@ -224,13 +207,12 @@ This project is open-source under the MIT License. See `LICENSE` file for detail
 
 ## Acknowledgments
 
-This work builds upon foundational concepts in information theory by Claude Shannon and practical coding theory by Irving Reed, Gustave Solomon, Raj Bose, and Dwijendra Ray-Chaudhuri.
+This work builds upon foundational concepts in information theory by Claude Shannon & Peter Elias and practical coding theory by Irving Reed, Gustave Solomon, Raj Bose, and Dwijendra Ray-Chaudhuri.
 
 ---
 
 **Author**: Julio Contreras
 **Year**: 2025
 **Tech Stack**: Rust, WebAssembly, Svelte, Plotly.js
-**Thesis**: Master's Thesis in [Your Program]
 
-For questions or collaboration opportunities, please open an issue or contact [your-email@domain.com].
+For questions or collaboration opportunities, please open an issue or contact juliooocon@gmail.com
