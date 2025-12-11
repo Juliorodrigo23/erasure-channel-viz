@@ -2,7 +2,7 @@
 
 > **An interactive web-based platform for exploring erasure thresholds, capacity curves, and coding strategies in noisy binary communication channels**
 
-![Dual Threshold Heatmap](figures/dual_threshold_heatmap.png)
+![To Erase or Not to Erase](figures/ToEraseOrNotToErase.png)
 
 ## Overview
 
@@ -18,8 +18,6 @@ Modern communication systems face unprecedented challenges in reliably transmitt
 ## Theoretical Foundation
 
 This project bridges Shannon's information theory with practical coding schemes (Reed-Solomon and BCH codes), demonstrating how threshold-based erasure policies balance the fundamental trade-off between erasure and error probabilities.
-
-![Single vs Dual Comparison](figures/single_vs_dual_comparison.png)
 
 ### Information-Theoretic Framework
 
@@ -94,8 +92,6 @@ The platform demonstrates how erasure threshold selection dramatically affects c
 
 ### Coding Strategy Analysis
 
-![To Erase or Not to Erase](figures/ToEraseOrNotToErase.png)
-
 The tool enables direct comparison of:
 - Binary Erasure Channel (BEC) capacity
 - Binary Symmetric Channel (BSC) capacity
@@ -145,12 +141,6 @@ github-readme/
 ├── rust-compute-lib.rs    # Core Rust/WASM computation engine
 ├── App.svelte             # Main Svelte application
 ├── App.css                # Styling and theming
-└── figures/               # All visualization assets
-    ├── dual_threshold_heatmap.png
-    ├── single_vs_dual_comparison.png
-    ├── capacity_vs_tau_U.png
-    ├── capacity_vs_tau_L.png
-    └── ... (additional figures)
 ```
 
 ## Getting Started
